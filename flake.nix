@@ -1,5 +1,5 @@
 {
-  description = "godot-cpp-template - Godot + C++23 / CMake / Ninja development environment";
+  description = "UI Kit - Godot + C++23 / CMake / Ninja development environment";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -31,7 +31,7 @@
         ];
 
         shellHook = ''
-          echo "godot-cpp-template development shell"
+          echo "UI Kit development shell"
           echo "Godot: $(godot --version)"
           echo "Clang: $(clang --version | head -n1)"
         '';

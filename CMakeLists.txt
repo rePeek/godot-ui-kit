@@ -1,13 +1,13 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(godot-cpp-template VERSION 0.1.0 LANGUAGES CXX)
+project(ui-kit VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-set(LIBNAME "EXTENSION-NAME" CACHE STRING "GDExtension library name (also update project/bin/example.gdextension)")
+set(LIBNAME "ui-kit" CACHE STRING "GDExtension library name (also update project/bin/ui_kit.gdextension)")
 set(GODOT_PROJECT_DIR "${PROJECT_SOURCE_DIR}/project" CACHE PATH "Godot project directory")
 set(GODOTCPP_API_VERSION "4.3" CACHE STRING "Godot API version")
 
@@ -40,8 +40,8 @@ endif()
 add_library(${LIBNAME} SHARED
     src/register_types.cpp
     src/register_types.h
-    src/example_class.cpp
-    src/example_class.h
+    src/ui_button.cpp
+    src/ui_button.h
 )
 target_link_libraries(${LIBNAME} PRIVATE godot::cpp)
 target_include_directories(${LIBNAME} PRIVATE "${PROJECT_SOURCE_DIR}/src")
@@ -52,7 +52,7 @@ if(DOC_XML AND GODOTCPP_TARGET MATCHES "^(editor|template_debug)$")
 endif()
 
 # Windows uses no 'lib' prefix; Unix platforms do. Keep both runtime and
-# shared-library outputs aligned with the paths in example.gdextension.
+# shared-library outputs aligned with the paths in ui_kit.gdextension.
 set_target_properties(${LIBNAME} PROPERTIES
     OUTPUT_NAME "${LIBNAME}${GODOTCPP_SUFFIX}"
     RUNTIME_OUTPUT_DIRECTORY "${GODOT_PROJECT_DIR}/bin/${GODOTCPP_PLATFORM}"

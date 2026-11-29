@@ -8,9 +8,13 @@ build preset="debug": (configure preset)
     cmake --build --preset {{preset}}
 
 test preset="debug": (build preset)
-    ctest --preset {{preset}}
+    godot --headless --path project --editor --import
+    godot --headless --path project --script res://test_ui_button.gd
 
-run:
+run preset="debug": (build preset)
+    godot --path project
+
+editor preset="debug": (build preset)
     godot --path project --editor
 
 clean preset="debug":

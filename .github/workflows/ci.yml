@@ -34,7 +34,7 @@ jobs:
         with:
           name: gdextension-${{ matrix.os }}-${{ matrix.preset }}
           path: |
-            project/bin/example.gdextension
+            project/bin/ui_kit.gdextension
             project/bin/**/*.so
             project/bin/**/*.dll
             project/bin/**/*.dylib
