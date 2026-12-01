@@ -1,5 +1,5 @@
 {
-	"_": "Optional UI Kit profile. Configure with -DGODOTCPP_BUILD_PROFILE=/absolute/path/to/build_profile.json.",
+	"_": "UI Kit profile, wired in through CMakePresets.json. Build with the full API via -DGODOTCPP_BUILD_PROFILE=. Keep enabled_classes in sync with the classes src/ includes; 'OS' must stay because godot-cpp's own print_string.cpp includes it unconditionally.",
 	"type": "feature_profile",
 	"enabled_classes": [
 		"Button",
